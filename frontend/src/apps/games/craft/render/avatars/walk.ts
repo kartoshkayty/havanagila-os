@@ -1,4 +1,4 @@
-import { Block } from '../../blocks';
+import { MAX_HORIZONTAL_SPEED } from '../../player';
 import type { VoxelWorld } from '../../world';
 
 interface WalkSample {
@@ -30,22 +30,8 @@ const STRIDE = TURN / 2.3; // One left/right cycle per 2.3 blocks of travel.
 const MIN_SPEED = 0.12;
 const FULL_SPEED = 3.8;
 const MAX_SAMPLE_GAP = 200;
+const MAX_INTERPOLATED_SPEED = 1.8 * MAX_HORIZONTAL_SPEED;
 const SNAP_COOLDOWN = 120; // Let a suspicious position change finish interpolating.
-const CONTACT = 0.01;
-// Same footprint as the local player, with a small tolerance for voxel edges.
-const FOOTPRINT = 0.30 - 1e-5;
-
-function onGround(world: VoxelWorld, x: number, y: number, z: number): boolean {
-  const layer = Math.round(y);
-  if (Math.abs(y - layer) > CONTACT) return false;
-  const left = Math.floor(x - FOOTPRINT), right = Math.floor(x + FOOTPRINT);
-  const front = Math.floor(z - FOOTPRINT), back = Math.floor(z + FOOTPRINT);
-  const below = layer - 1;
-  return world.get(left, below, front) !== Block.Air ||
-    (right !== left && world.get(right, below, front) !== Block.Air) ||
-    (back !== front && (world.get(left, below, back) !== Block.Air ||
-      (right !== left && world.get(right, below, back) !== Block.Air)));
-}
 
 function seededUnit(id: number, salt: number): number {
   let hash = Math.imul(id ^ salt, 0x45d9f3b);
@@ -94,18 +80,18 @@ export function createAvatarWalk() {
         return track;
       }
 
-      // Network poses are already interpolated. A fast jump in position is not a stride.
-      // Allow headroom over 4.6 blocks/s for unevenly spaced network updates.
+      // Only horizontal travel drives the gait. Use height changes only to reject position snaps.
       const seconds = elapsed / 1000;
       const distance = Math.hypot(dx, dz);
-      if (distance > Math.min(1.35, 9 * seconds + 0.012) || dy > 24 * seconds + 0.06) {
+      // Interpolation can temporarily exceed the physics speed cap as delayed poses catch up.
+      if (distance > MAX_INTERPOLATED_SPEED * seconds + 0.012 || dy > 24 * seconds + 0.06) {
         track.strength = 0;
         track.resumeAt = now + SNAP_COOLDOWN;
         return track;
       }
       let target = 0;
       const speed = distance / seconds;
-      if (world && now >= track.resumeAt && speed > MIN_SPEED && dy <= CONTACT && onGround(world, x, y, z)) {
+      if (now >= track.resumeAt && speed > MIN_SPEED) {
         target = Math.min(1, (speed - MIN_SPEED) / (FULL_SPEED - MIN_SPEED));
         track.stride = (track.stride + distance * STRIDE) % TURN;
         track.armA = (track.armA + distance * track.rateA) % TURN;

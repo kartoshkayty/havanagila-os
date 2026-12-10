@@ -2,14 +2,15 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { Block } from '../src/apps/games/craft/blocks';
 import { createRemotePlayers, type OnlinePlayer } from '../src/apps/games/craft/net/players';
+import { MAX_HORIZONTAL_SPEED } from '../src/apps/games/craft/player';
 import { AvatarPart, AVATAR_HEIGHT, avatarMeshes, SHOULDER_X, VERTEX_FLOATS } from '../src/apps/games/craft/render/avatars/mesh';
 import { createAvatarWalk, writeWalkRotations } from '../src/apps/games/craft/render/avatars/walk';
 import type { VoxelWorld } from '../src/apps/games/craft/world';
 
 const REST = [1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0];
 
-function floor(support = (x: number, z: number) => x >= 0 && z >= 0): VoxelWorld {
-  return { seed: 1, get: (x, y, z) => y === 0 && support(x, z) ? Block.Bedrock : Block.Air, set: () => false };
+function floor(): VoxelWorld {
+  return { seed: 1, get: (_x, y, _z) => y === 0 ? Block.Bedrock : Block.Air, set: () => false };
 }
 
 function player(overrides: Partial<OnlinePlayer> = {}): OnlinePlayer {
@@ -75,22 +76,48 @@ test('remote interpolation drives alternating steps and independent, stable arm 
   for (const [i, pose] of commute(11, 1).entries()) assert.ok(delta(pose, at(forward, i)) < 1e-6);
 });
 
-test('looking around, tiny position jitter, and unsupported horizontal travel stay at rest', () => {
+function jumpLift(seconds: number): number {
+  return Math.max(0, (8.4 - 12 * seconds) * seconds);
+}
+
+test('looking around, tiny position jitter and jumping in place stay at rest', () => {
   const sample = observer();
   for (let i = 0; i <= 60; i++) {
     assert.deepEqual(sample(i * 16, [
       player({ yaw: i, pitch: i / 60, x: 8.5 + (i % 2) * 1e-5 }),
-      player({ id: 8, y: 2, z: 8.5 + i * 0.06 }), // Integer feet height, but no voxel under the feet.
-      player({ id: 9, y: 1 + i * 0.08 }), // Vertical-only movement.
-    ]), [REST, REST, REST]);
+      player({ id: 8, y: 1 + jumpLift(i * 0.016) }),
+    ]), [REST, REST]);
   }
-  const edge = observer(floor(x => x === 8));
-  const walkOnEdge = [];
-  for (let i = 0; i <= 25; i++) walkOnEdge.push(at(edge(i * 16, [player({ x: 9.18, z: 8.5 + i * 0.064 })]), 0));
-  assert.ok(amplitude(walkOnEdge, 1) > 0.3); // Support overlaps the player's footprint, not its center.
 });
 
-test('idle and airborne movement settle smoothly; reduced motion preserves an ordinary gait', () => {
+test('remote avatars keep their gait during jumps along X, Z and diagonally at bunnyhop speed', () => {
+  const diagonal = MAX_HORIZONTAL_SPEED * Math.SQRT1_2;
+  for (const [vx, vz] of [[4, 0], [0, -4], [diagonal, diagonal]] as const) {
+    const sample = observer();
+    const remote = createRemotePlayers();
+    const inAir: number[][] = [];
+    for (let t = 0; t <= 1120; t += 16) {
+      // The server roster tick broadcasts the most recent client pose, with an occasional late update.
+      if (t % 80 === 0 && t % 400 !== 240) {
+        const seconds = (t - t % 64) / 1000;
+        const ground = player({ x: 8.5 + vx * seconds, z: 8.5 + vz * seconds });
+        const jumping = { ...ground, id: 9, y: ground.y + jumpLift(seconds - 0.128) };
+        remote.update([ground, jumping], 0, t);
+      }
+      const players = remote.sample(t);
+      const rotations = sample(t, players);
+      const pose = at(rotations, 1);
+      assert.deepEqual(pose.slice(0, 4), at(rotations, 0).slice(0, 4), `Stride changed for (${vx}, ${vz}) at ${t}ms`);
+      if (at(players, 1).y > 1.25) {
+        assert.notDeepEqual(pose, REST, `Gait stopped for (${vx}, ${vz}) at ${t}ms`);
+        inAir.push(pose);
+      }
+    }
+    assert.ok(inAir.some(pose => at(pose, 1) > 0.15) && inAir.some(pose => at(pose, 1) < -0.15));
+  }
+});
+
+test('idle avatars settle smoothly; reduced motion preserves an ordinary gait', () => {
   const sample = observer();
   const reduced = observer();
   let ordinary = REST, normal = REST;
@@ -111,16 +138,6 @@ test('idle and airborne movement settle smoothly; reduced motion preserves an or
   assert.notDeepEqual(settling, REST);
   for (let i = 27; i < 41; i++) sample(i * 16, [stopped]);
   assert.deepEqual(sample(656, [stopped])[0], REST);
-
-  const jump = observer();
-  for (let i = 0; i <= 25; i++) jump(i * 16, [player({ z: 8.5 + i * 0.064 })]);
-  const takeoff = jump(416, [player({ y: 1.08, z: 10.164 })])[0];
-  assert.deepEqual(takeoff, settling);
-  for (let i = 27; i <= 41; i++) {
-    const y = 1 + 0.1 * (i - 25) - 0.003 * (i - 25) ** 2;
-    const pose = jump(i * 16, [player({ y, z: 8.5 + i * 0.064 })])[0];
-    if (i === 41) assert.deepEqual(pose, REST);
-  }
 });
 
 test('steady travel reaches the same gait at different render rates', () => {
