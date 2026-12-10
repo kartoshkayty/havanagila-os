@@ -1,0 +1,202 @@
+@media (max-width: 640px) {
+  #dash.app-window {
+    width: calc(100vw - 16px);
+    max-width: calc(100vw - 16px);
+  }
+  #dash .dash-shell {
+    padding: 10px;
+    gap: 8px;
+  }
+  #dash .dash-toolbar {
+    gap: 8px;
+    align-items: stretch;
+  }
+  #dash .dash-brand {
+    gap: 7px;
+  }
+  #dash .dash-brand-mark {
+    display: none;
+  }
+  #dash .dash-brand strong {
+    font-size: 15px;
+    letter-spacing: 0.8px;
+  }
+  #dash .dash-brand small {
+    font-size: 8px;
+    max-width: 122px;
+    line-height: 1.4;
+  }
+  #dash .dash-level-label {
+    font-size: 8px;
+    justify-content: center;
+    max-width: 55%;
+  }
+  #dash #dash-level {
+    width: 190px;
+    font-size: 10px;
+    height: 31px;
+    padding: 0 5px;
+  }
+  #dash .dash-settings {
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  #dash [data-dash-skin] {
+    height: 39px;
+    padding-right: 6px;
+    font-size: 10px;
+    gap: 2px;
+  }
+  #dash [data-dash-skin] canvas {
+    width: 31px;
+    height: 31px;
+  }
+  #dash .dash-audio {
+    gap: 4px;
+  }
+  #dash #dash-volume {
+    width: 64px;
+  }
+  #dash .dash-tempo {
+    display: none;
+  }
+  #dash .dash-actions {
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  #dash .dash-actions button {
+    height: 38px;
+    padding: 0 9px;
+    font-size: 11px;
+  }
+  #dash #dash-start {
+    min-width: 100px;
+    flex: 1;
+  }
+  #dash #dash-jump {
+    min-width: 90px;
+    margin-left: 0;
+  }
+  #dash .dash-footnote {
+    font-size: 8px;
+    gap: 7px;
+  }
+  #dash #dash-overlay {
+    padding: 12px 13px;
+    width: 87%;
+  }
+  #dash #dash-overlay h2 {
+    font-size: 24px;
+    margin: 6px 0;
+  }
+  #dash #dash-overlay p {
+    font-size: 11px;
+  }
+  #dash #dash-overlay small {
+    font-size: 9px;
+    margin-top: 7px;
+  }
+  #dash .dash-overlay-kicker {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+}
+@media (max-width: 380px) {
+  #dash .dash-actions {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+  }
+  #dash #dash-start,
+  #dash #dash-jump {
+    min-width: 0;
+    width: 100%;
+  }
+  #dash #dash-pause {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  #dash #dash-restart {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  #dash #dash-jump {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  #dash .dash-audio-state {
+    max-width: 57%;
+  }
+}
+@media (max-height: 570px) {
+  #dash .dash-shell {
+    gap: 4px;
+    padding: 5px;
+  }
+  #dash .dash-brand small {
+    display: none;
+  }
+  #dash .dash-brand strong {
+    font-size: 15px;
+  }
+  #dash .dash-brand-mark {
+    width: 28px;
+    height: 28px;
+    font-size: 26px;
+  }
+  #dash .dash-level-label {
+    font-size: 0;
+    gap: 0;
+  }
+  #dash .dash-footnote {
+    font-size: 9px;
+  }
+  #dash .dash-status,
+  #dash #dash-progress {
+    height: 14px;
+  }
+  #dash .dash-settings {
+    height: 35px;
+  }
+  #dash [data-dash-skin] {
+    height: 32px;
+  }
+  #dash [data-dash-skin] canvas {
+    height: 26px;
+    width: 26px;
+  }
+  #dash .dash-stage {
+    min-height: 64px;
+  }
+  #dash #dash-overlay {
+    padding: 7px 13px;
+    top: 50%;
+    max-width: 350px;
+  }
+  #dash #dash-overlay h2 {
+    font-size: 20px;
+    margin: 4px 0;
+  }
+  #dash #dash-overlay small {
+    display: none;
+  }
+  #dash .dash-overlay-kicker {
+    display: none;
+  }
+  #dash #dash-overlay p {
+    font-size: 10px;
+  }
+  #dash .dash-actions button {
+    height: 31px;
+  }
+  #dash .dash-footnote {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #dash *,
+  #dash *::before,
+  #dash *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,149 @@
+syntax = "proto3";
+
+package havana.craft.v1;
+option go_package = "havanagila/backend/internal/protocol;protocol";
+
+// Each WebSocket binary message contains a single packet, with no length prefix.
+message ClientPacket {
+  oneof body {
+    Join join = 1;
+    Move move = 2;
+    EditBlock edit = 3;
+    Respawn respawn = 4;
+    ChatSend chat = 5;
+    MineBlock mine = 6;
+  }
+}
+
+message Join {
+  string nickname = 1;
+  uint32 version = 2;
+}
+
+message Move { Pose pose = 1; }
+
+message EditBlock {
+  uint32 x = 1;
+  uint32 y = 2;
+  uint32 z = 3;
+  // Place into air: 1 = grass, 2 = dirt, 3 = stone, 4 = sand, 5 = log,
+  // 6 = leaves, 7 = planks. Remove a block using MineBlock instead.
+  uint32 block = 4;
+  uint32 expected = 5;
+  // Zero-based index of a block slot. The dedicated tool slot cannot place.
+  uint32 slot = 6;
+}
+
+message MineBlock {
+  enum Phase {
+    PHASE_UNSPECIFIED = 0;
+    START = 1;
+    FINISH = 2;
+    CANCEL = 3;
+  }
+  uint32 attempt = 1;
+  Phase phase = 2;
+  // Only START carries a target and tool choice. The server binds them to the attempt.
+  uint32 x = 3;
+  uint32 y = 4;
+  uint32 z = 5;
+  uint32 expected = 6;
+  bool crowbar = 7;
+}
+
+message Respawn {}
+
+// Position is measured at the feet. Y points up. Yaw 0 faces -Z; angles are radians.
+message Pose {
+  float x = 1;
+  float y = 2;
+  float z = 3;
+  float yaw = 4;
+  float pitch = 5;
+}
+
+message Player {
+  uint32 id = 1;
+  string nickname = 2;
+  Pose pose = 3;
+}
+
+message ServerPacket {
+  oneof body {
+    Welcome welcome = 1;
+    PlayerList players = 2;
+    BlockChanged block_changed = 3;
+    Notice notice = 4;
+    Relocate relocate = 5;
+    ChatEvent chat = 6;
+    SurvivalState survival = 7;
+    MiningProgress mining = 8;
+  }
+}
+
+message Welcome {
+  uint32 self_id = 1;
+  uint32 size_x = 2;
+  uint32 size_y = 3;
+  uint32 size_z = 4;
+  uint32 seed = 5;
+  // Dense uint8 voxels, index = (y * size_z + z) * size_x + x.
+  bytes blocks = 6;
+  uint32 revision = 7;
+  repeated Player players = 8;
+  SurvivalState survival = 9;
+}
+
+// Sent only to the owner. Seven block slots in positional order.
+// The permanent crowbar slot is separate and needs no saved item count.
+message SurvivalState {
+  uint32 hp = 1;
+  reserved 2;
+  reserved "hotbar";
+  repeated BlockStack slots = 3;
+}
+
+message BlockStack {
+  // Both fields are zero for an empty slot. Otherwise count is 1–64.
+  uint32 block = 1;
+  uint32 count = 2;
+}
+
+message MiningProgress {
+  uint32 attempt = 1;
+  // Zero ends an attempt. A positive duration acknowledges its start.
+  uint32 duration_ms = 2;
+}
+
+message PlayerList { repeated Player players = 1; }
+
+message BlockChanged {
+  uint32 x = 1;
+  uint32 y = 2;
+  uint32 z = 3;
+  uint32 block = 4;
+  uint32 revision = 5;
+}
+
+message Notice {
+  string code = 1;
+  string message = 2;
+}
+
+message Relocate { Pose pose = 1; }
+
+// Only the server derives senders and emits membership events.
+message ChatSend { string text = 1; }
+
+enum ChatKind {
+  CHAT_KIND_UNSPECIFIED = 0;
+  CHAT_KIND_MESSAGE = 1;
+  CHAT_KIND_JOIN = 2;
+  CHAT_KIND_LEAVE = 3;
+}
+
+message ChatEvent {
+  ChatKind kind = 1;
+  string nickname = 2;
+  string text = 3;
+}

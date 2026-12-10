@@ -1,0 +1,75 @@
+.craft-chat {
+  position: absolute;
+  inset: auto auto calc(var(--craft-inventory-bottom) + var(--craft-slot) + 26px) 13px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: min(395px, calc(100% - 26px));
+  max-height: calc(100% - var(--craft-inventory-bottom) - var(--craft-slot) - 36px);
+  padding: 9px;
+  border: 1px solid #e5f49482;
+  background: #172d29f3;
+  box-shadow: 3px 4px 0 #10201e9c;
+  color: var(--craft-text);
+}
+
+.craft-chat-log {
+  display: grid;
+  gap: 3px;
+  min-height: 0;
+  max-height: min(35vh, 215px);
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  text-align: left;
+}
+
+.craft-chat-log:empty { display: none; }
+
+.craft-chat-row {
+  width: fit-content;
+  max-width: 100%;
+  padding: 3px 6px;
+  border-radius: 2px;
+  background: #142421df;
+  color: var(--craft-text);
+  font: 12px/1.35 ui-monospace, monospace;
+  overflow-wrap: anywhere;
+  unicode-bidi: plaintext;
+}
+
+.craft-chat-row b { color: var(--craft-accent); }
+.craft-chat-row[data-kind="join"], .craft-chat-row[data-kind="leave"] { color: #d2e9b6; font-size: 11px; }
+.craft-chat-row[data-kind="warning"] { color: #fbe59e; }
+
+.craft-chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  gap: 8px;
+  color: var(--craft-accent);
+  font: 700 12px/1.2 ui-monospace, monospace;
+}
+
+.craft-chat-close { min-width: 32px; min-height: 26px; }
+.craft-chat-compose { display: grid; flex-shrink: 0; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; }
+.craft-chat-compose input,
+.craft-chat-compose button { min-height: 34px; padding: 6px 8px; font-size: 12px; }
+.craft-chat-compose input {
+  width: 100%;
+  border: 1px solid #81958a;
+  border-radius: 3px;
+  background: #102522;
+  color: var(--craft-text);
+}
+.craft-chat-compose input::placeholder { color: #cddfc5a4; }
+.craft-chat-compose input:focus-visible { outline: 2px solid var(--craft-accent); outline-offset: 2px; }
+
+@container (max-width: 525px) {
+  .craft-chat { left: 7px; width: min(395px, calc(100% - 14px)); }
+  .craft-chat-log { max-height: min(27vh, 130px); }
+}

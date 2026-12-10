@@ -1,0 +1,44 @@
+/* Fill the browser's content area without entering native fullscreen or moving
+   the game canvas. Other windows keep their open/closed state and positions. */
+body.desktop-tab-view > :not(#desktop, .svg-library),
+body.desktop-tab-view #desktop > :not(.app-window.tab-view) {
+  display: none !important;
+}
+
+body.desktop-tab-view #desktop { inset: 0; }
+
+body.desktop-tab-view #desktop > .app-window.tab-view {
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0;
+  min-height: 0;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  resize: none;
+}
+
+.app-window.tab-view::after,
+.app-window.tab-view > .window-titlebar,
+.window-tab-fallback { display: none; }
+
+.window-controls [data-window-action="tab-view"] { display: grid; place-items: center; padding: 0; }
+.window-controls [data-window-action="tab-view"] .icon { width: 15px; height: 15px; }
+
+/* Provide an exit even before the game's own pause menu is mounted. */
+.app-window.tab-view:not(:has(.window-body [data-window-action="exit-tab-view"])) > .window-tab-fallback {
+  position: absolute;
+  z-index: 6;
+  top: 12px;
+  right: 12px;
+  display: block;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid #81958a;
+  border-radius: 4px;
+  background: #28413d;
+  color: #f7f6de;
+}

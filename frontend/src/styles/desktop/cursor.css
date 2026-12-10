@@ -1,0 +1,57 @@
+/* Native SVG cursor: 32 × 36 px; the arrow tip is the hotspot (2, 2). */
+:root {
+  --havana-cursor: url("../../assets/cursors/blue-star-cursor.svg");
+}
+@media (any-pointer: fine) {
+  html,
+  body,
+  body * {
+    cursor:
+      var(--havana-cursor) 2 2,
+      default !important;
+  }
+  button,
+  a,
+  [role="button"],
+  label,
+  select,
+  input[type="range"],
+  input[type="color"],
+  input[type="checkbox"] {
+    cursor:
+      var(--havana-cursor) 2 2,
+      pointer !important;
+  }
+  /* Keep precision editing and drawing cursors in their specialized tools. */
+  textarea,
+  input[type="text"],
+  input[type="search"],
+  input[type="number"],
+  [contenteditable="true"] {
+    cursor: text !important;
+  }
+  #paint-canvas {
+    cursor: crosshair !important;
+  }
+  #paint-canvas[data-tool="eraser"] {
+    cursor: cell !important;
+  }
+  button:disabled,
+  input:disabled,
+  select:disabled {
+    cursor: not-allowed !important;
+  }
+}
+@media (forced-colors: active) {
+  html,
+  body,
+  body * {
+    cursor: auto !important;
+  }
+  textarea {
+    cursor: text !important;
+  }
+  #paint-canvas {
+    cursor: crosshair !important;
+  }
+}

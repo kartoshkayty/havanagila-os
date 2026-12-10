@@ -1,0 +1,59 @@
+body.evening {
+  --desktop-text: #d7e6ff;
+  --glass: rgba(18, 42, 75, 0.9);
+}
+body.evening .wallpaper {
+  background:
+    radial-gradient(ellipse at 30% 30%, #1d3a63, transparent 70%),
+    linear-gradient(130deg, #102440, #19355a);
+}
+body.evening .flag-stripe {
+  opacity: 0.24;
+}
+body.evening .flag-star {
+  opacity: 0.2;
+  color: #6894e5;
+}
+body.evening .desktop-watermark {
+  color: #a7c7ff;
+}
+body.evening .desktop-icon:hover {
+  background: #8aafff13;
+  border-color: #8aafff22;
+}
+body.evening .desktop-icon.selected {
+  background: #8aafff23;
+  border-color: #8aafff55;
+}
+body.evening .icon-label {
+  text-shadow: 0 1px 5px #03152c;
+}
+body.evening .welcome-card {
+  background: #17365acc;
+  border-color: #a0bce32a;
+  color: #d7e6ff;
+}
+body.evening .welcome-card p {
+  color: #a1b9da;
+}
+body.evening .menubar,
+body.evening .taskbar {
+  border-color: #819bbb22;
+}
+body.evening .taskbar-music {
+  background: #25426a;
+  border-color: #36557d;
+  color: #acc4eb;
+}
+body.evening .dock-app:hover {
+  background: #819ee722;
+}
+body.evening .dock-app.active {
+  background: #e4ecfc;
+}
+.music-disabled .dancer {
+  will-change: auto;
+}
+.music-disabled .dancer-head {
+  will-change: auto;
+}

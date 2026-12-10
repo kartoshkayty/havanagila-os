@@ -1,0 +1,351 @@
+.calculator {
+  width: 380px;
+  resize: none;
+}
+.calculator-content {
+  background: #f8faff;
+}
+.calculator.maximized .calculator-content {
+  width: 100%;
+  padding-inline: max(0px, calc((100% - 430px) / 2));
+}
+.dance-stage {
+  position: relative;
+  height: 164px;
+  background: radial-gradient(
+    ellipse at 76% 88%,
+    #587fda,
+    #283e77 45%,
+    #172d55
+  );
+  overflow: hidden;
+  color: white;
+  isolation: isolate;
+  --pulse: 0;
+}
+.dance-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #7ca4ff;
+  opacity: calc(var(--pulse) * 0.09);
+  pointer-events: none;
+  z-index: -1;
+}
+.stage-orbit {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  border: 1px solid #8baeff20;
+  border-radius: 50%;
+  right: -7px;
+  top: -18px;
+  z-index: -1;
+}
+.orbit-two {
+  width: 270px;
+  height: 270px;
+  right: -42px;
+  top: -53px;
+}
+.stage-grid {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -22px;
+  height: 75px;
+  background-image:
+    linear-gradient(#9abaec15 1px, transparent 1px),
+    linear-gradient(90deg, #9abaec15 1px, transparent 1px);
+  background-size: 22px 16px;
+  transform: perspective(100px) rotateX(40deg);
+  z-index: -1;
+}
+.stage-badge {
+  position: absolute;
+  top: 15px;
+  left: 17px;
+  font: 7px monospace;
+  letter-spacing: 1px;
+  color: #becfee;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.stage-badge i {
+  width: 4px;
+  height: 4px;
+  background: #a4bdee;
+}
+.playing .stage-badge i {
+  background: #8effc4;
+}
+.stage-caption {
+  position: absolute;
+  left: 18px;
+  top: 45px;
+  z-index: 2;
+  pointer-events: none;
+}
+.stage-caption > span {
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  line-height: 1.1;
+}
+.stage-caption small {
+  display: block;
+  font-size: 8px;
+  color: #afc0e0;
+  margin-top: 10px;
+}
+.dancer {
+  position: absolute;
+  right: 1px;
+  top: 1px;
+  width: 178px;
+  height: 259px;
+  transform-origin: 50% 65%;
+  will-change: transform;
+}
+.dancer img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.dancer-body {
+  clip-path: polygon(
+    35% 35%,
+    43% 41%,
+    53% 44%,
+    62% 35%,
+    93% 43%,
+    100% 88%,
+    0 88%,
+    5% 44%
+  );
+}
+.dancer-head {
+  clip-path: polygon(
+    31% 11%,
+    40% 6%,
+    55% 6%,
+    63% 9%,
+    67% 18%,
+    70% 19%,
+    68% 28%,
+    62% 37%,
+    53% 44%,
+    43% 41%,
+    34% 34%,
+    30% 25%,
+    28% 20%,
+    30% 18%
+  );
+  transform-origin: 50% 39%;
+  will-change: transform;
+}
+.floating-note {
+  position: absolute;
+  color: #99baff;
+  font-size: 23px;
+  opacity: 0.55;
+  pointer-events: none;
+}
+.note-one {
+  right: 8px;
+  top: 31px;
+  transform: rotate(17deg);
+}
+.note-two {
+  right: 151px;
+  top: 48px;
+  font-size: 15px;
+  transform: rotate(-17deg);
+}
+.equalizer {
+  position: absolute;
+  bottom: 13px;
+  left: 18px;
+  height: 10px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.equalizer i {
+  width: 3px;
+  height: 3px;
+  background: #94b1e8;
+  border-radius: 1px;
+  transform-origin: center;
+}
+.playing .equalizer i {
+  background: #afc8ff;
+}
+.music-strip {
+  height: 51px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 14px;
+  background: #edf2fc;
+  border-bottom: 1px solid #e4ebf8;
+}
+.music-toggle {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--blue);
+  box-shadow: 0 2px 6px #42609d10;
+  flex-shrink: 0;
+}
+.music-toggle svg {
+  width: 14px;
+  height: 14px;
+}
+.music-toggle:hover {
+  background: #dae6ff;
+}
+.track-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.track-meta strong {
+  font-size: 10px;
+  font-weight: 600;
+}
+.track-meta > span {
+  font-size: 7px;
+  color: #8296b5;
+  max-width: 140px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bpm-tag {
+  font: 7px monospace;
+  color: #8295b5;
+  margin-left: auto;
+  white-space: nowrap;
+}
+.volume-control {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.volume-control .icon {
+  width: 14px;
+  height: 14px;
+  color: #7f96bd;
+}
+input[type="range"] {
+  accent-color: var(--blue);
+  height: 15px;
+  cursor: pointer;
+}
+.volume-control input {
+  width: 44px;
+  min-width: 0;
+}
+.calc-body {
+  padding: 13px 17px 0;
+}
+.calc-screen {
+  height: 75px;
+  text-align: right;
+  margin: 0 2px 10px;
+}
+.calc-expression {
+  font-size: 10px;
+  height: 22px;
+  color: #8799b6;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#display {
+  display: block;
+  font-size: 43px;
+  font-weight: 500;
+  letter-spacing: -1.5px;
+  line-height: 1.18;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.calc-keys {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+.key {
+  height: 42px;
+  border: 1px solid #dfe7f3;
+  background: white;
+  border-radius: 7px;
+  font-size: 17px;
+  box-shadow: 0 2px 2px #18336203;
+}
+.key:hover {
+  background: #edf3ff;
+  border-color: #b1c6f1;
+}
+.key.utility {
+  background: #eaf0f9;
+  border-color: #eaf0f9;
+  color: #617ca4;
+  font-size: 14px;
+}
+.key.operator {
+  background: #e6edfc;
+  border-color: #e6edfc;
+  color: var(--blue);
+  font-size: 21px;
+}
+.key.operator.selected {
+  background: #c4d4fc;
+}
+.key.equals {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: white;
+  font-size: 22px;
+}
+.key.equals:hover {
+  background: #163fc1;
+}
+.calc-footer {
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: 7px monospace;
+  letter-spacing: 0.4px;
+  color: #94a5bd;
+}
+.calc-footer > span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.calc-footer i {
+  height: 4px;
+  width: 4px;
+  background: #98b0d7;
+}
+.calc-footer button {
+  font:
+    8px Arial,
+    sans-serif;
+  background: none;
+  padding: 5px;
+  color: #7f96b8;
+}

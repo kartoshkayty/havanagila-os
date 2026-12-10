@@ -1,0 +1,97 @@
+.craft-join {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 8px;
+  max-width: 365px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.craft-join label {
+  grid-column: 1 / -1;
+  color: var(--craft-accent);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.craft-join input,
+.craft-join button { min-height: 37px; padding: 6px 9px; font-size: 12px; }
+
+.craft-join input {
+  width: 100%;
+  unicode-bidi: plaintext;
+  border: 1px solid #81958a;
+  border-radius: 3px;
+  color: var(--craft-text);
+  background: #102522;
+}
+
+.craft-join input::placeholder { color: #cddfc5a4; }
+.craft-join input:focus-visible { outline: 2px solid var(--craft-accent); outline-offset: 2px; }
+.craft-join .craft-play {
+  color: #203328;
+  border-color: #f5fcc8;
+  background: var(--craft-accent);
+  box-shadow: inset 0 -3px #8dae63;
+  font-weight: 700;
+}
+.craft-join .craft-play:hover:not(:disabled) { background: #f0ffc0; }
+
+.craft-roster {
+  position: absolute;
+  top: 56px;
+  left: 50%;
+  z-index: 2;
+  width: min(375px, calc(100% - 24px));
+  max-height: calc(100% - 72px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  transform: translateX(-50%);
+  border: 1px solid #e5f49482;
+  background: #172d29f2;
+  box-shadow: 3px 4px 0 #10201e9c;
+}
+
+.craft-roster header {
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 9px 13px;
+  color: var(--craft-accent);
+  background: #243e34;
+  font-size: 12px;
+}
+
+.craft-roster-count { font-family: ui-monospace, monospace; }
+.craft-roster-list { display: grid; gap: 2px; margin: 0; padding: 6px; list-style: none; }
+.craft-roster-list li { display: flex; align-items: center; gap: 9px; min-height: 26px; padding: 3px 6px; background: #eaf5d708; }
+.craft-roster-list small { margin-left: auto; color: var(--craft-accent); }
+.craft-roster-name { overflow-wrap: anywhere; font: 700 12px/1.2 ui-monospace, monospace; }
+.craft-roster-face {
+  position: relative;
+  display: grid;
+  width: 20px;
+  height: 20px;
+  overflow: hidden;
+  flex: 0 0 auto;
+  place-items: center;
+  color: var(--craft-accent);
+  background: #435f4a;
+  font: 700 12px/1 ui-monospace, monospace;
+}
+
+/* Draw only the 8×8 face at (8,8) in the standard Minecraft skin atlas. */
+.craft-roster-face img {
+  position: absolute;
+  top: -100%;
+  left: -100%;
+  width: 800%;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+@container (max-width: 360px) {
+  .craft-join { grid-template-columns: minmax(0, 1fr); }
+  .craft-join button { justify-self: start; }
+}

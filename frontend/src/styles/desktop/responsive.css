@@ -1,0 +1,498 @@
+@media (max-height: 780px) and (min-width: 641px) {
+  .desktop-icons {
+    gap: 2px;
+    top: 15px;
+  }
+  .desktop-icon {
+    min-height: 88px;
+    gap: 7px;
+  }
+  .app-icon {
+    width: 49px;
+    height: 49px;
+    border-radius: 13px;
+  }
+  .app-icon svg {
+    width: 25px;
+    height: 25px;
+  }
+  .dance-stage {
+    height: 140px;
+  }
+  .dancer {
+    top: -9px;
+  }
+  .stage-caption {
+    top: 37px;
+  }
+  .stage-caption > span {
+    font-size: 25px;
+  }
+  .stage-caption small {
+    margin-top: 6px;
+    font-size: 7px;
+  }
+  .calc-screen {
+    height: 62px;
+  }
+  .key {
+    height: 37px;
+  }
+  .calc-body {
+    padding-top: 10px;
+  }
+  .music-strip {
+    height: 45px;
+  }
+  .welcome-card {
+    bottom: 45px;
+  }
+}
+@media (max-width: 1000px) {
+  .welcome-card {
+    width: 242px;
+    right: 25px;
+    padding: 20px;
+  }
+  .desktop-watermark {
+    left: 47%;
+  }
+  .watermark-title {
+    font-size: 48px;
+  }
+  .clock-widget {
+    right: 28px;
+  }
+  .tray-status {
+    display: none;
+  }
+  .connection {
+    display: none;
+  }
+  .desktop-icons {
+    left: 16px;
+  }
+  .build-label span {
+    display: none;
+  }
+  .desktop-hint {
+    left: 26px;
+  }
+  .notes-content,
+  .about-content,
+  .settings-content {
+    padding: 20px;
+  }
+}
+@media (max-width: 640px) {
+  :root {
+    --top: 44px;
+    --bottom: 61px;
+  }
+  .menubar {
+    padding: 0 15px;
+    gap: 12px;
+  }
+  .brand {
+    font-size: 13px;
+  }
+  .brand-mark {
+    width: 22px;
+    height: 22px;
+  }
+  .version,
+  .menubar-divider,
+  #active-app-name,
+  .language {
+    display: none;
+  }
+  .menu-right {
+    gap: 10px;
+  }
+  .desktop-icons {
+    left: 14px;
+    right: 14px;
+    top: 20px;
+    bottom: auto;
+    width: calc(100% - 28px);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px 7px;
+    z-index: 1;
+  }
+  .desktop-icon {
+    width: 100%;
+    min-height: 99px;
+    padding: 9px 2px;
+    gap: 9px;
+  }
+  .app-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+  }
+  .app-icon svg {
+    width: 27px;
+    height: 27px;
+  }
+  .icon-label {
+    font-size: 10px;
+  }
+  .desktop-watermark {
+    top: 53%;
+    left: 50%;
+    width: 100%;
+    white-space: normal;
+  }
+  .watermark-title {
+    font-size: 42px;
+    letter-spacing: -2px;
+  }
+  .watermark-kicker {
+    font-size: 7px;
+    letter-spacing: 3px;
+    margin-bottom: 9px;
+  }
+  .watermark-caption {
+    font-size: 9px;
+    margin-top: 8px;
+  }
+  .clock-widget {
+    display: none;
+  }
+  .flag-star {
+    width: 480px;
+    height: 480px;
+    left: 50%;
+    opacity: 0.13;
+  }
+  .flag-stripe {
+    height: 14%;
+  }
+  .welcome-card {
+    bottom: 42px;
+    right: 18px;
+    left: 18px;
+    width: auto;
+    padding: 17px 19px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0 10px;
+  }
+  .welcome-icon {
+    display: none;
+  }
+  .welcome-card .eyebrow {
+    font-size: 6px;
+    grid-column: 1/-1;
+  }
+  .welcome-card h1 {
+    font-size: 18px;
+    margin: 8px 0;
+  }
+  .welcome-card p {
+    font-size: 9px;
+    margin: 0;
+    grid-column: 1;
+  }
+  .welcome-launch {
+    grid-column: 2;
+    grid-row: 2/4;
+    max-width: 135px;
+    gap: 8px;
+    font-size: 9px;
+    padding: 12px;
+    align-self: center;
+  }
+  .welcome-launch svg {
+    flex-shrink: 0;
+  }
+  .welcome-card small {
+    grid-column: 1/-1;
+    font-size: 6px;
+    margin-top: 10px;
+  }
+  .desktop-hint {
+    left: 20px;
+    bottom: 15px;
+    font-size: 8px;
+  }
+  .build-label {
+    display: none;
+  }
+  .taskbar {
+    padding: 0 12px;
+    gap: 4px;
+  }
+  .start-button {
+    padding: 10px;
+  }
+  .start-button > span {
+    display: none;
+  }
+  .dock-divider {
+    margin: 0 4px;
+  }
+  .dock-app {
+    padding: 9px;
+  }
+  .dock-app svg {
+    width: 20px;
+    height: 20px;
+  }
+  .dock-app.running:after {
+    left: 16px;
+    right: 16px;
+  }
+  .extra-tasks {
+    gap: 1px;
+  }
+  .extra-tasks .dock-app {
+    padding: 8px;
+  }
+  .taskbar-music {
+    padding: 8px;
+    background: none;
+    border: 0;
+    gap: 4px;
+  }
+  .taskbar-music > span:not(.mini-equalizer) {
+    display: none;
+  }
+  .taskbar-spacer {
+    min-width: 0;
+  }
+  .show-desktop {
+    margin-left: 3px;
+    width: 8px;
+  }
+  .app-window {
+    resize: none;
+    left: 8px !important;
+    top: 8px !important;
+    width: calc(100% - 16px) !important;
+    max-width: none;
+    max-height: calc(100% - 16px);
+    min-width: 0;
+    border-radius: 11px;
+  }
+  .app-window.maximized {
+    inset: 8px !important;
+    max-height: none;
+  }
+  .window-titlebar {
+    height: 40px;
+  }
+  .window-controls button {
+    width: 28px;
+    height: 29px;
+  }
+  .title-badge {
+    font-size: 5px;
+    letter-spacing: 0.3px;
+    margin-left: 0;
+  }
+  .window-title {
+    font-size: 10px;
+    gap: 5px;
+  }
+  .calculator {
+    height: auto;
+  }
+  .dance-stage {
+    height: 156px;
+  }
+  .dancer {
+    width: 176px;
+    height: 256px;
+  }
+  .stage-caption > span {
+    font-size: 26px;
+  }
+  .stage-caption small {
+    font-size: 7px;
+  }
+  .key {
+    height: 42px;
+  }
+  .calc-screen {
+    height: 67px;
+  }
+  .calc-body {
+    padding: 11px 14px 0;
+  }
+  .music-strip {
+    padding: 0 11px;
+    gap: 7px;
+  }
+  .volume-control input {
+    width: 36px;
+  }
+  .bpm-tag {
+    font-size: 6px;
+  }
+  .track-meta > span {
+    font-size: 6px;
+    max-width: 110px;
+  }
+  .notes-content textarea {
+    min-height: 240px;
+  }
+  .notes-content,
+  .about-content,
+  .settings-content {
+    padding: 20px;
+  }
+  .files-sidebar {
+    width: 94px;
+    padding: 14px 6px;
+  }
+  .file-list {
+    padding: 12px 7px;
+  }
+  .file-list > button {
+    gap: 8px;
+    padding: 13px 6px;
+  }
+  .file-list strong {
+    font-size: 10px;
+  }
+  .file-list small {
+    font-size: 8px;
+  }
+  .file-list svg {
+    width: 20px;
+    height: 20px;
+  }
+  .files-footer {
+    font-size: 7px;
+  }
+  .trash-actions {
+    flex-direction: column;
+  }
+  .launcher {
+    left: 12px;
+    padding: 20px;
+    width: calc(100% - 24px);
+  }
+  .launcher-apps > button {
+    font-size: 9px;
+    gap: 7px;
+  }
+  .launcher-bottom button {
+    font-size: 7px;
+  }
+  .context-menu {
+    min-width: 205px;
+  }
+  .toast {
+    font-size: 10px;
+  }
+}
+@media (max-width: 360px) {
+  .desktop-icons {
+    gap: 6px;
+    top: 14px;
+  }
+  .desktop-icon {
+    min-height: 91px;
+  }
+  .app-icon {
+    width: 46px;
+    height: 46px;
+  }
+  .welcome-card {
+    padding: 15px;
+    left: 14px;
+    right: 14px;
+  }
+  .welcome-card h1 {
+    font-size: 16px;
+  }
+  .welcome-launch {
+    max-width: 115px;
+    font-size: 8px;
+  }
+  .taskbar {
+    padding: 0 8px;
+    gap: 2px;
+  }
+  .dock-app {
+    padding: 8px;
+  }
+  .extra-tasks .dock-app {
+    padding: 6px;
+  }
+  .taskbar-music {
+    padding: 5px;
+  }
+  .track-meta > span {
+    max-width: 93px;
+  }
+  .volume-control svg {
+    display: none;
+  }
+  .title-badge {
+    display: none;
+  }
+  .window-controls button {
+    width: 26px;
+  }
+  .stage-caption small {
+    font-size: 6px;
+  }
+}
+@media (max-height: 660px) and (max-width: 640px) {
+  .desktop-watermark {
+    display: none;
+  }
+  .welcome-card {
+    bottom: 32px;
+  }
+  .desktop-hint {
+    bottom: 10px;
+  }
+  .dance-stage {
+    height: 128px;
+  }
+  .dancer {
+    top: -12px;
+  }
+  .stage-caption {
+    top: 34px;
+  }
+  .stage-caption > span {
+    font-size: 23px;
+  }
+  .stage-caption small {
+    display: none;
+  }
+  .key {
+    height: 34px;
+  }
+  .calc-screen {
+    height: 56px;
+  }
+  .music-strip {
+    height: 43px;
+  }
+  .calc-body {
+    padding-top: 8px;
+  }
+  .calc-footer {
+    height: 27px;
+  }
+}
+@media (max-width: 640px) {
+  .desktop.has-paint .desktop-watermark {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
